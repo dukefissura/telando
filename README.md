@@ -1,42 +1,58 @@
 # Telando
 
-Mostre a sua tela para os amigos por um link. Você compartilha pelo app, manda o link, e o Telando deles abre direto na sua transmissão.
+**English** · [Português](README.pt-BR.md)
 
-- Escolha a tela ou a janela pela miniatura, com o som do computador junto.
-- Um link fixo seu (`/seu-nome`) que os amigos salvam e que entra sozinho quando você fica ao vivo.
-- Quem assiste pode pedir a vez e mostrar a própria tela.
-- Fica na bandeja do Windows enquanto transmite.
+Share your screen with friends through a link. You share from the app, send the link, and their Telando opens straight into your stream.
 
-Só para Windows. As novidades de cada versão estão no [CHANGELOG](CHANGELOG.md).
+- Pick a screen or a window from its thumbnail, with your computer's audio included.
+- A fixed personal link (`/your-name`) that friends save, which joins automatically when you go live.
+- Viewers can ask for a turn and share their own screen.
+- Stays in the Windows tray while streaming.
 
-## Baixar
+Windows only. What changed in each version is in the [CHANGELOG](CHANGELOG.md) (in Portuguese).
 
-Baixe o instalador na [página de releases](https://github.com/dukefissura/telando/releases/latest). Como ele ainda não é assinado, o Windows pode avisar na primeira vez: clique em "Mais informações" e depois em "Executar assim mesmo".
+## Download
 
-## Desenvolver
+Get the installer from the [releases page](https://github.com/dukefissura/telando/releases/latest). It is not code-signed yet, so Windows may warn you the first time: click "More info" and then "Run anyway".
 
-Precisa de Node 22 ou mais novo e pnpm (`npm i -g pnpm`).
+## Stack
+
+| Part | What it is |
+| --- | --- |
+| `apps/desktop` | Electron + React app that captures and plays the stream |
+| `apps/server` | Hono server: rooms, fixed links and LiveKit tokens |
+| `apps/web` | The page behind each shared link: opens it in the app or offers the download |
+| `packages/core`, `packages/ui`, `packages/config` | Shared logic, UI components and tooling config |
+| `e2e` | Playwright tests that launch real app instances |
+
+Streaming runs on [LiveKit](https://livekit.io) (WebRTC). The monorepo uses pnpm workspaces and Turborepo, with Biome for linting and formatting.
+
+## Develop
+
+Requires Node 22 or newer and pnpm (`npm i -g pnpm`).
 
 ```bash
 pnpm install
 cp .env.example .env
-pnpm dev:livekit   # num terminal: baixa e roda o LiveKit em modo de desenvolvimento
-pnpm dev           # em outro: o server e a página do site
-pnpm dev:desktop   # e o app
+pnpm dev:livekit   # in one terminal: downloads and runs LiveKit in dev mode
+pnpm dev           # in another: the server and the website
+pnpm dev:desktop   # and the app
 ```
 
-Para testar quem assiste na mesma máquina, abra um segundo app com outro perfil e cole o link em "Entrar com um link":
+To test the viewer side on the same machine, open a second app with another profile and paste the link into "Entrar com um link" (join with a link):
 
 ```bash
 pnpm --filter @telando/desktop build
 TELANDO_PERFIL=/tmp/telando-amigo pnpm --filter @telando/desktop exec electron .
 ```
 
-Testes (o hook `pre-push` roda os três primeiros):
+Tests (the `pre-push` hook runs the first three):
 
 ```bash
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm e2e   # abre apps de verdade e captura a tela
+pnpm e2e   # launches real apps and captures the screen
 ```
+
+The app's interface is in Portuguese.
