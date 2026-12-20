@@ -11,24 +11,24 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@livekit/components-react": "^2.9.24",
-    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@livekit/components-react": "^2.9.26",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@telando/core": "workspace:*",
-    "lucide-react": "^1.48.0",
+    "lucide-react": "^1.94.0",
     "motion": "^13.4.4"
   },
   "devDependencies": {
     "@telando/config": "workspace:*",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "livekit-client": "^2.22.3",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "livekit-client": "^2.26.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "peerDependencies": {
-    "livekit-client": "^2.22.3",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "livekit-client": "^2.26.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
